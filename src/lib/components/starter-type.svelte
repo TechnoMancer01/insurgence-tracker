@@ -41,6 +41,16 @@
     ]
   }
 
+  // Insurgence rivals react to Bulbasaur, Charmander, Squirtle (or their Delta forms) or Eevee
+  if (key.startsWith('insurgence')) {
+    starters = [
+      { name: 'grass', icon: Grass },
+      { name: 'fire', icon: Fire },
+      { name: 'water', icon: Water },
+      { col: 'normal', name: 'normal', picon: 'eevee' }
+    ]
+  }
+
   const dispatch = createEventDispatcher()
   const setstarter = (value) => (_) => dispatch('select', { value })
 </script>

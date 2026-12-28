@@ -21,8 +21,17 @@ export const INSTASCAN = rewrite
 
 export const UNOWN = 'https://img.nuzlocke.app/sprites/unown.png?v=1'
 
+// Assets extracted from the game files are served locally (see scripts/insurgence)
+const isLocal = (url) => url?.startsWith('/insurgence/')
+
+export const logoUrl = (logo) => (isLocal(logo) ? logo : `${IMG}${logo}`)
+
 export const createImgUrl = (p, { ext = 'webp', shiny = false } = {}) => {
   if (!p) return UNOWN
+  if (isLocal(p.imgUrl))
+    return shiny
+      ? `${p.imgUrl.replace('/sprites/', '/sprites/shiny/')}.png`
+      : `${p.imgUrl}.png`
   if (p.imgUrl) return `${CUSTOM}${p.imgUrl}.${ext}`
 
   const normalId = ('' + (p.imgId || p.sprite || ''))

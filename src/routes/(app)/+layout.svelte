@@ -24,6 +24,7 @@
 
     if (id === 'blazingem') deferStyles('/assets/pokemon-blazingem.css')
     if (id?.includes('radred')) deferStyles('/assets/pokemon-radicalred.css')
+    if (id?.startsWith('insurgence')) deferStyles('/assets/pokemon-insurgence.css')
     if (browser) setTimeout(() => document.body.classList.add('lazy-pkm'), 0)
   })
 

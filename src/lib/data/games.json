@@ -1,4 +1,15 @@
 {
+  "insurgence": {
+    "pid": "insurgence",
+    "lid": "insurgence",
+    "logo": "/insurgence/logo",
+    "title": "Insurgence",
+    "gen": "romhack",
+    "supported": true,
+    "insurgence": true,
+    "lastUpdated": "29th December 2026",
+    "difficulty": ["Normal:", "Easy:_easy", "Hard:_hard"]
+  },
   "newgen": {
     "pid": "newgen",
     "lid": "newgen",

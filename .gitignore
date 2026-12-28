@@ -14,3 +14,13 @@ static/logos
 static/sprites
 static/graves
 static/audio
+
+# Generated from the Pokemon Insurgence game files by `yarn insurgence` (not redistributable)
+/static/insurgence/
+/static/api/league/insurgence*.json
+/src/lib/data/insurgence/
+/src/routes/assets/[[]resource].css/_pokemon-insurgence.css
+/src/lib/assets/items.css
+
+!/scripts/
+!/scripts/insurgence/**

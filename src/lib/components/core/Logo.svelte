@@ -3,15 +3,20 @@
   import { fade } from 'svelte/transition'
 
   const [width, height] = aspect.split('x')
+
+  // Locally extracted logos only exist as png
+  $: local = src?.startsWith('/insurgence/')
 </script>
 
 <picture in:fade class={pictureClass || ''}>
+  {#if !local}
   <source media="(min-width: 800px)" srcset='{src}@2.webp 1x' type='image/webp' />
   {#if loading === 'eager'}
     <source srcset='{src}@2.webp x2' type='image/webp' />
     <source srcset='{src}@1.webp x1' type='image/webp' />
   {:else}
     <source srcset='{src}@1.webp' type='image/webp' />
+  {/if}
   {/if}
 
   <img class={$$restProps.class || ''}

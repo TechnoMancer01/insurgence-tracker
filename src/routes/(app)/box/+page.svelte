@@ -33,7 +33,7 @@
   import { stats, StatIconMap, StatLongMap } from '$lib/data/stats'
 
   import { UNOWN, createImgUrl } from '$utils/rewrites'
-  import { toDb } from '$utils/link'
+  import { toDb, toWiki } from '$utils/link'
   import { summarise } from '$utils/badges'
 
   const region = getContext('region')
@@ -41,6 +41,7 @@
   const { open } = getContext('simple-modal')
 
   let minimal = false
+  let gameKey = ''
   let Particles
   let gameStore,
     teamData = [],
@@ -50,7 +51,8 @@
   onMount(() => {
     import('$lib/components/particles').then((m) => (Particles = m.default))
 
-    const [, , gameId] = readdata()
+    const [, key, gameId] = readdata()
+    gameKey = key
     gameStore = getGameStore(gameId)
     gameStore.subscribe(
       read((data) => {
@@ -507,7 +509,9 @@
 
                     <a
                       class="inline border-b border-transparent transition hover:border-black hover:text-black dark:hover:text-gray-50"
-                      href={toDb(id)}
+                      href={gameKey.startsWith('insurgence')
+                        ? toWiki(Pokemon[p.pokemon]?.label || id)
+                        : toDb(id)}
                       title="Pokémon DB Link for {id}"
                       rel="noreferrer"
                       target="_blank"

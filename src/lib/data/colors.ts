@@ -4,7 +4,7 @@ interface IPalette {
   normal: THex, fire: THex, water: THex, grass: THex, electric: THex,
   ice: THex, fighting: THex, poison: THex, ground: THex, flying: THex,
   fairy: THex, steel: THex, dragon: THex, dark: THex, ghost: THex,
-  rock: THex, psychic: THex, bug: THex, '???': THex,
+  rock: THex, psychic: THex, bug: THex, crystal: THex, '???': THex,
   special: [THex, THex],
   physical: [THex, THex],
   status: [THex, THex],
@@ -18,7 +18,7 @@ const palettes: Record<string, IPalette> = {
     flying: '#a790f0', fairy: '#f0b6bc', steel: '#b8b8d0',
     dragon: '#7038f8', dark: '#6f5848', ghost: '#705898',
     rock: '#b7a039', psychic: '#f85888', bug: '#a8b820',
-    '???': '#69a190', special: ['#5273ad', '#bbd1f1'], physical: ['#f85131', '#ffc631'], status: ['#ada594', '#ffffff']
+    crystal: '#7fd8e6', '???': '#69a190', special: ['#5273ad', '#bbd1f1'], physical: ['#f85131', '#ffc631'], status: ['#ada594', '#ffffff']
   },
 
   legacy: {
@@ -27,7 +27,7 @@ const palettes: Record<string, IPalette> = {
     fighting: '#a45239', poison: '#b55aa5', ground: '#d6b55a',
     flying: '#9cacf7', fairy: '#ff64d5', steel: '#adadc6',
     dragon: '#7a63e3', dark: '#735a4a', ghost: '#6363b5',
-    rock: '#bca55b', psychic: '#ff73a5', bug: '#adbd21', '???': '#69a190',
+    rock: '#bca55b', psychic: '#ff73a5', bug: '#adbd21', crystal: '#7fd8e6', '???': '#69a190',
 
     special: ['#5273ad', '#bbd1f1'],
     physical: ['#f85131', '#ffc631'], status: ['#ada594', '#ffffff']
@@ -39,7 +39,7 @@ const palettes: Record<string, IPalette> = {
     fighting: '#d46722', poison: '#ba7fc9', ground: '#f8df3f',
     flying: '#3bc7ee', fairy: '#fdb9ea', steel: '#9eb8b8',
     dragon: '#f16f58', dark: '#707070', ghost: '#7c61a2',
-    rock: '#a28c20', psychic: '#f366b9', bug: '#719f3e', '???': '#69a190',
+    rock: '#a28c20', psychic: '#f366b9', bug: '#719f3e', crystal: '#7fd8e6', '???': '#69a190',
     special: ['#5273ad', '#bbd1f1'], physical: ['#f85131', '#ffc631'],
     status: ['#ada594', '#ffffff']
   },
@@ -50,7 +50,7 @@ const palettes: Record<string, IPalette> = {
     fighting: '#ef6239', poison: '#9b69da', ground: '#6e4a1f',
     flying: '#95b1c7', fairy: '#e91268', steel: '#44bc95',
     dragon: '#62cad9', dark: '#595978', ghost: '#906890',
-    rock: '#8a3e22', psychic: '#f71b92', bug: '#3c9950', '???': '#69a190',
+    rock: '#8a3e22', psychic: '#f71b92', bug: '#3c9950', crystal: '#7fd8e6', '???': '#69a190',
     special: ['#5273ad', '#bbd1f1'],
     physical: ['#f85131', '#ffc631'], status: ['#ada594', '#ffffff']
   },
@@ -61,7 +61,7 @@ const palettes: Record<string, IPalette> = {
     fighting: '#ce3e6a', poison: '#ad6ac9', ground: '#da7844',
     flying: '#8faade', fairy: '#ed91e7', steel: '#598fa2',
     dragon: '#046ec5', dark: '#595167', ghost: '#5169ae',
-    rock: '#c8b88c', psychic: '#f87177', bug: '#91c327', '???': '#69a190',
+    rock: '#c8b88c', psychic: '#f87177', bug: '#91c327', crystal: '#7fd8e6', '???': '#69a190',
     special: ['#5273ad', '#bbd1f1'], physical: ['#f85131', '#ffc631'],
     status: ['#ada594', '#ffffff']
   }

@@ -12,6 +12,51 @@ This project is designed for tracking Nuzlocke runs, the Pokemon
 you've encountered and their status. But it also provides information
 and adivce for Bosses you face. 
 
+### Pokémon Insurgence
+
+This fork adds Pokémon Insurgence (Easy, Normal and Hard), including
+Delta species, Mega/Armored/Primal forms and the Crystal type. The game
+data and sprites are read from your own copy of the game, so they are not
+part of this repository and are generated the first time you start it.
+
+#### Install (Windows)
+
+1. Install [Pokémon Insurgence](https://p-insurgence.com) and
+   [Node.js](https://nodejs.org) (LTS).
+2. Download this repository (**Code → Download ZIP**, then extract it, or
+   `git clone`).
+3. If the game is **not** in `C:\Program Files\Pokemon Insurgence`, open a
+   terminal in the project folder and run once:
+   `node scripts\insurgence\extract.cjs --game "D:\Path\To\Pokemon Insurgence"`
+4. Double-click `start-tracker.bat`. The first start installs dependencies and
+   extracts the game data (a minute or two); after that it opens in seconds at
+   `http://localhost:5180`. Keep the window open while you use it.
+
+Your runs are saved in your browser for `http://localhost:5180`, so always
+start the tracker with `start-tracker.bat` and use the same browser. Use the
+app's share/export option to back them up.
+
+#### Manual commands (any OS)
+
+```sh
+yarn install
+yarn insurgence            # reads C:\Program Files\Pokemon Insurgence
+# or: yarn insurgence --game "/path/to/Pokemon Insurgence"
+yarn dev
+```
+
+The extractor (`scripts/insurgence/extract.cjs`) decrypts `Game.rgssad` and
+writes:
+
+- `src/lib/data/insurgence/` – Pokémon list and route/encounter list
+- `static/api/league/insurgence*.json` – boss teams per difficulty and starter
+- `static/insurgence/` – battle sprites, icons, item icons and the logo
+
+The story order of locations and boss fights lives in
+`scripts/insurgence/story.json`. Edit it to re-order or add entries, then
+re-run `yarn insurgence`. The extracted assets belong to the game's
+creators, so keep them local.
+
 ### Contributing
 
 Currently, I'm working through entering the data for all existing

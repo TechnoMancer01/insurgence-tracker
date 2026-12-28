@@ -2,12 +2,14 @@ import Clean from 'clean-css'
 
 import badges from './_badges.css'
 import blazingem from './_pokemon-blazingem.css'
+import insurgence from './_pokemon-insurgence.css'
 import radicalred from './_pokemon-radicalred.css'
 import pokemon from './_pokemon.css'
 
 const clean = new Clean({ level: 2 })
 const resourceMap = {
   'pokemon-blazingem': blazingem,
+  'pokemon-insurgence': insurgence,
   'pokemon-radicalred': radicalred,
   pokemon,
   badges

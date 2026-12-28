@@ -13,10 +13,14 @@ export async function GET({ params }) {
         ? `${logoPath}@${res}.${ext}`
         : `${logoPath}.${ext}`
 
+  const local = logoPath.startsWith('/insurgence/')
+
   return new Response('', {
     status: 301,
     headers: {
-      Location: 'https://img.nuzlocke.app' + location
+      Location: local
+        ? `${logoPath}.png`
+        : 'https://img.nuzlocke.app' + location
     }
   });
 }

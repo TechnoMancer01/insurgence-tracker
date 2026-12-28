@@ -12,7 +12,7 @@
       </button>
     </a>
 
-    <a href="https://github.com/domtronn/dc-nuzlocke/issues/new?assignees=&labels=&template=bug_report.md&title="
+    <a href="https://github.com/TechnoMancer01/nuzlocke.app/issues/new"
        rel=noreferrer target=_blank>
       <button aria-label='Report bugs' title='Report bugs'>
         <Icon inline={true} class='fill-current' icon={GitHub} />

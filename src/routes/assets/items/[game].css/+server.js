@@ -22,6 +22,15 @@ export async function GET({ params }) {
   const { game } = params;
 
   const gameData = games[game];
+  if (gameData?.insurgence)
+    return new Response(minifiedItems, {
+      status: 200,
+      headers: {
+        'Cache-Control': 'public, max-age=31536000',
+        'Content-Type': 'text/css'
+      }
+    });
+
   const patchData = patches[gameData?.patchId] || patches[game];
   if (!gameData) return new Response({ status: 404 });
 

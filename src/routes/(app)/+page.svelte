@@ -1,7 +1,7 @@
 <script>
   export let id = 25
 
-  import { createImgUrl, IMG } from '$utils/rewrites'
+  import { createImgUrl, logoUrl } from '$utils/rewrites'
 
   import { flip as animflip } from 'svelte/animate'
   import { fly } from 'svelte/transition'
@@ -103,7 +103,7 @@
               >
                 <Logo
                   loading="eager"
-                  src="{IMG}{Games[active.game].logo}"
+                  src={logoUrl(Games[active.game].logo)}
                   alt="{active.game} logo"
                   pictureClass="game--{active.game}"
                   class="ml-2 inline"

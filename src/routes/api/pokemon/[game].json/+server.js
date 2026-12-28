@@ -1,5 +1,6 @@
 import { Expanded as games } from '$lib/data/games.js'
 import patches from '$lib/data/patches.json'
+import InsurgencePokemon from '$lib/data/insurgence/pokemon.json'
 
 import { LegacyTypeMap } from '$lib/data/legacy'
 import Pokemon, { filterdata, sumObj } from '../../pokemon.json/_data.js'
@@ -40,6 +41,15 @@ const patchPokemon = (pkmn, patches = {}, fakemon = {}) => {
 
 export async function GET({ params }) {
   const game = games[params.game]
+
+  if (game?.insurgence)
+    return new Response(JSON.stringify(InsurgencePokemon), {
+      headers: {
+        'Cache-Control': 's-maxage=1, stale-while-revalidate',
+        'Content-Type': 'application/json'
+      }
+    })
+
   const { pokemon, fakemon } =
     patches[game?.patchId] || patches[params.game] || {}
 
