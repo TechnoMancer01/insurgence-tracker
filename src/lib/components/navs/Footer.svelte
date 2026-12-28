@@ -12,7 +12,7 @@
       </button>
     </a>
 
-    <a href="https://github.com/TechnoMancer01/nuzlocke.app/issues/new"
+    <a href="https://github.com/TechnoMancer01/insurgence-tracker/issues/new"
        rel=noreferrer target=_blank>
       <button aria-label='Report bugs' title='Report bugs'>
         <Icon inline={true} class='fill-current' icon={GitHub} />
